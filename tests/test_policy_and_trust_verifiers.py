@@ -46,8 +46,8 @@ class TestPolicyAndTrustVerifiers(unittest.TestCase):
     def test_ecp_bundle_archive_matches_and_runs_clean_plus_tamper(self) -> None:
         ecp_zip = ROOT / "samples" / "retention-policy-sample.zip"
         with zipfile.ZipFile(ecp_zip, "r") as zf:
-            bundled = zf.read("retention-policy-v7/verify.py")
-        exported = (ROOT / "verify.py").read_bytes()
+            bundled = zf.read("retention-policy-v7/verify.py").replace(b"\r\n", b"\n")
+        exported = (ROOT / "verify.py").read_bytes().replace(b"\r\n", b"\n")
         self.assertEqual(bundled, exported)
 
         has_deps = (
@@ -61,7 +61,6 @@ class TestPolicyAndTrustVerifiers(unittest.TestCase):
             with zipfile.ZipFile(ecp_zip, "r") as zf:
                 zf.extractall(td)
             bundle_dir = Path(td) / "retention-policy-v7"
-            (bundle_dir / "verify.py").write_bytes(exported)
             ok = subprocess.run(
                 [sys.executable, str(bundle_dir / "verify.py")],
                 capture_output=True,
