@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "policy-verifier"
+version = "1.0.0"
+description = "Standalone offline verifiers for Evidence-Carrying Policy bundles and Trust Pack archives."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+ecp = ["duckdb>=2.0.1", "cryptography>=44.0.0"]
+
+[project.urls]
+Homepage = "https://goodchoices.ai"
+Repository = "https://github.com/goodchoices/policy-verifier"
+Trust = "https://goodchoices.ai/trust"
+Playground = "https://goodchoices.ai/playground"
+
+[project.scripts]
+policy-verify = "verify:main"
+trust-pack-verify = "verify_trust_pack:main"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["verify.py", "verify_trust_pack.py", "samples"]
